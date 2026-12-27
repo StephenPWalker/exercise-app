@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExerciseApp.ViewModels"
+             xmlns:c="using:ExerciseApp.Controls"
+             xmlns:v="using:ExerciseApp.Views"
+             x:Class="ExerciseApp.Views.MobileLayout">
+
+  <!-- Bigger touch targets than the desktop layout. -->
+  <UserControl.Styles>
+    <Style Selector="Button"><Setter Property="MinHeight" Value="44" /><Setter Property="MinWidth" Value="44" /></Style>
+    <Style Selector="ToggleButton"><Setter Property="MinHeight" Value="44" /></Style>
+    <Style Selector="CheckBox"><Setter Property="MinHeight" Value="44" /></Style>
+    <Style Selector="ComboBox"><Setter Property="MinHeight" Value="44" /></Style>
+    <Style Selector="Button.day"><Setter Property="MinHeight" Value="48" /><Setter Property="MinWidth" Value="0" /></Style>
+    <Style Selector="ToggleButton.chip"><Setter Property="Margin" Value="0,0,6,8" /></Style>
+    <Style Selector="TabItem"><Setter Property="MinHeight" Value="44" /></Style>
+  </UserControl.Styles>
+
+  <!-- Three pages like the desktop's three columns; "Build my routine" jumps to the plan. -->
+  <TabControl TabStripPlacement="Bottom" SelectedIndex="{Binding MobilePage}" Padding="0">
+    <TabItem Header="Body">
+      <v:MusclePanel Compact="True" />
+    </TabItem>
+    <TabItem Header="Setup">
+      <v:SetupPanel />
+    </TabItem>
+    <TabItem Header="Plan">
+      <v:RoutinePanel />
+    </TabItem>
+  </TabControl>
+</UserControl>

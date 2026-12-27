@@ -1,0 +1,309 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExerciseApp.ViewModels"
+             xmlns:c="using:ExerciseApp.Controls"
+             xmlns:v="using:ExerciseApp.Views"
+             x:Class="ExerciseApp.Views.RoutinePanel"
+             x:DataType="vm:MainViewModel">
+    <!-- 3. Routine / saved / history -->
+    <Border Classes="card">
+      <Grid RowDefinitions="*,Auto" RowSpacing="8">
+        <TabControl SelectedIndex="{Binding SelectedTab}" Padding="0">
+
+          <!-- ============ Routine ============ -->
+          <TabItem Header="Routine">
+            <Grid>
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6" MaxWidth="360"
+                          IsVisible="{Binding !HasRoutine}">
+                <TextBlock Text="{Binding Message}" IsVisible="{Binding HasMessage}" Foreground="{DynamicResource ErrorText}"
+                           TextAlignment="Center" FontWeight="SemiBold" />
+                <TextBlock Text="Pick the muscles you want to train, tell us what equipment you have, and we'll put together a workout."
+                           TextAlignment="Center" Opacity="0.7" />
+              </StackPanel>
+
+              <ScrollViewer IsVisible="{Binding HasRoutine}">
+                <StackPanel Spacing="10" Margin="0,8,12,0">
+
+                  <!-- notes about the plan (injuries skipped, rest-day conflicts…) -->
+                  <ItemsControl ItemsSource="{Binding PlanNotes}" IsVisible="{Binding HasPlanNotes}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding StringFormat='•  {0}'}" Classes="caption" FontWeight="SemiBold" Margin="0,1" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <!-- weekly plan header -->
+                  <StackPanel Spacing="6" IsVisible="{Binding HasMultipleDays}">
+                    <TextBlock Text="{Binding PlanTitle}" FontWeight="Bold" FontSize="{DynamicResource FontSizeEmphasis}" />
+                    <ListBox ItemsSource="{Binding Days}" SelectedIndex="{Binding SelectedDayIndex}"
+                             AutomationProperties.Name="Training days">
+                      <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                      </ListBox.ItemsPanel>
+                      <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DayTab">
+                          <StackPanel MaxWidth="170" AutomationProperties.Name="{Binding Accessible}">
+                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Focus}" Classes="caption" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </ListBox.ItemTemplate>
+                    </ListBox>
+                  </StackPanel>
+
+                  <TextBlock Text="{Binding DayRecoveryNote}" IsVisible="{Binding HasDayRecoveryNote}" FontWeight="SemiBold"
+                             Foreground="{DynamicResource ErrorText}" AutomationProperties.LiveSetting="Polite" />
+
+                  <StackPanel>
+                    <TextBlock Text="{Binding RoutineTitle}" FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold" />
+                    <TextBlock Text="{Binding RoutineSubtitle}" Classes="caption" />
+                  </StackPanel>
+
+                  <WrapPanel>
+                    <Button Content="Re-roll" Command="{Binding RerollCommand}" Margin="0,0,6,6"
+                            ToolTip.Tip="Rebuild this session with new exercises, keeping any you've marked Keep" />
+                    <Button Content="Mark as done" Command="{Binding LogCommand}" Margin="0,0,6,6"
+                            ToolTip.Tip="Add this session to your history" />
+                    <Button x:Name="SaveButton" Content="Save…" Margin="0,0,6,6" AutomationProperties.Name="Save this plan">
+                      <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedLeft">
+                          <StackPanel Spacing="8" MinWidth="280">
+                            <TextBlock Text="Name this plan" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding PlanName}" AutomationProperties.Name="Plan name" />
+                            <Button Content="Save" Command="{Binding SaveCommand}" Click="OnSaveClick"
+                                    Classes="accent" HorizontalAlignment="Right" />
+                          </StackPanel>
+                        </Flyout>
+                      </Button.Flyout>
+                    </Button>
+                    <Button Content="Copy" Click="OnCopyClick" Margin="0,0,6,6" />
+                    <Button Content="Export ▾" Margin="0,0,6,6" AutomationProperties.Name="Export">
+                      <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                          <MenuItem Header="Text file (.txt)" Tag="Text" Click="OnExportClick" />
+                          <MenuItem Header="Markdown (.md)" Tag="Markdown" Click="OnExportClick" />
+                          <MenuItem Header="Web page (.html)" Tag="Html" Click="OnExportClick" />
+                          <MenuItem Header="Data (.json)" Tag="Json" Click="OnExportClick" />
+                          <Separator IsVisible="{Binding CanPrint}" />
+                          <MenuItem Header="Print / save as PDF…" Click="OnPrintClick" IsVisible="{Binding CanPrint}" />
+                        </MenuFlyout>
+                      </Button.Flyout>
+                    </Button>
+                  </WrapPanel>
+
+                  <TextBlock Text="WARM-UP" Classes="h1" Margin="0,8,0,0" />
+                  <ItemsControl ItemsSource="{Binding WarmUp}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding StringFormat='•  {0}'}" Margin="0,1" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <TextBlock Text="WORKOUT" Classes="h1" Margin="0,8,0,0" />
+                  <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:ExerciseRow">
+                        <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,0,0,1" Padding="0,10">
+                          <Grid ColumnDefinitions="34,*,Auto">
+                            <TextBlock Text="{Binding Number}" FontSize="{DynamicResource FontSizeNumber}" FontWeight="Bold" Opacity="0.55" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeStrong}" />
+                              <TextBlock Classes="caption">
+                                <Run Text="{Binding Muscles}" /><Run Text="  ·  " /><Run Text="{Binding Equipment}" />
+                              </TextBlock>
+                              <TextBlock Text="{Binding Instructions}" Opacity="0.85" Margin="0,3,12,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Right" Spacing="2">
+                              <TextBlock Text="{Binding Prescription}" FontWeight="Bold" FontSize="{DynamicResource FontSizeEmphasis}" HorizontalAlignment="Right" />
+                              <TextBlock Text="{Binding RestText}" Classes="caption" HorizontalAlignment="Right" />
+                              <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                <Button Content="Swap" Padding="10,2"
+                                        Command="{Binding $parent[UserControl].DataContext.SwapCommand}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding SwapLabel}"
+                                        ToolTip.Tip="Replace with a different exercise for the same muscles" />
+                                <CheckBox Content="Keep" IsChecked="{Binding IsLocked}" MinWidth="0"
+                                          AutomationProperties.Name="{Binding LockLabel}"
+                                          ToolTip.Tip="Keep this exercise when you re-roll" />
+                              </StackPanel>
+                            </StackPanel>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <TextBlock Text="COOL-DOWN" Classes="h1" Margin="0,8,0,0" />
+                  <ItemsControl ItemsSource="{Binding CoolDown}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding StringFormat='•  {0}'}" Margin="0,1" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <TextBlock Text="NOTES" Classes="h1" Margin="0,8,0,0" />
+                  <ItemsControl ItemsSource="{Binding Notes}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding StringFormat='•  {0}'}" Margin="0,1" Opacity="0.85" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </ScrollViewer>
+            </Grid>
+          </TabItem>
+
+          <!-- ============ Saved plans ============ -->
+          <TabItem Header="{Binding SavedTabHeader}">
+            <Grid>
+              <TextBlock Text="Nothing saved yet. Build a routine, then choose Save… to keep it here."
+                         IsVisible="{Binding !HasSavedPlans}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                         MaxWidth="320" TextAlignment="Center" Opacity="0.7" />
+              <ScrollViewer IsVisible="{Binding HasSavedPlans}">
+                <ItemsControl ItemsSource="{Binding SavedPlans}" Margin="0,8,12,0">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SavedPlanItem">
+                      <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeStrong}" />
+                            <TextBlock Text="{Binding Summary}" />
+                            <TextBlock Text="{Binding SavedText}" Classes="caption" />
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Button Content="Open" Classes="accent"
+                                    Command="{Binding $parent[UserControl].DataContext.LoadCommand}" CommandParameter="{Binding}"
+                                    AutomationProperties.Name="{Binding Name, StringFormat='Open {0}'}" />
+                            <Button Content="Delete" AutomationProperties.Name="{Binding Name, StringFormat='Delete {0}'}">
+                              <Button.Flyout>
+                                <Flyout>
+                                  <StackPanel Spacing="8">
+                                    <TextBlock Text="Delete this saved plan?" />
+                                    <Button Content="Delete"
+                                            Command="{Binding $parent[UserControl].DataContext.DeleteSavedCommand}" CommandParameter="{Binding}" />
+                                  </StackPanel>
+                                </Flyout>
+                              </Button.Flyout>
+                            </Button>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Grid>
+          </TabItem>
+
+          <!-- ============ Progress ============ -->
+          <TabItem Header="Progress">
+            <ScrollViewer>
+              <StackPanel Spacing="8" Margin="0,8,12,0">
+                <TextBlock Text="{Binding HistorySummary}" FontWeight="SemiBold" />
+
+                <!-- month header -->
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+                  <Button Content="◀" Command="{Binding PreviousMonthCommand}" AutomationProperties.Name="Previous month" />
+                  <TextBlock Grid.Column="1" Text="{Binding CalendarTitle}" FontWeight="Bold" FontSize="{DynamicResource FontSizeEmphasis}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                  <Button Grid.Column="2" Content="Today" Command="{Binding TodayCommand}" />
+                  <Button Grid.Column="3" Content="▶" Command="{Binding NextMonthCommand}" AutomationProperties.Name="Next month" />
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding WeekdayHeaders}" AutomationProperties.Name="Days of the week">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="7" /></ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <TextBlock Text="{Binding}" Classes="caption" HorizontalAlignment="Center" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ItemsControl ItemsSource="{Binding CalendarDays}" AutomationProperties.Name="Calendar">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="7" /></ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CalendarDay">
+                      <Button Classes="day" Margin="2" Padding="0,4" MinHeight="52"
+                              HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                              Classes.worked="{Binding HasWorkout}" Classes.planned="{Binding IsPlanned}"
+                              Classes.today="{Binding IsToday}" Classes.selected="{Binding IsSelected}"
+                              Classes.dim="{Binding Dim}"
+                              Command="{Binding $parent[UserControl].DataContext.SelectDateCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding Accessible}">
+                        <StackPanel>
+                          <TextBlock Text="{Binding Number}" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                          <TextBlock Text="{Binding Marker}" Classes="caption" HorizontalAlignment="Center" Opacity="1" />
+                        </StackPanel>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Classes="caption" Text="✓ workout logged   ·   plan = session planned   ·   blue outline = today, thick outline = selected" />
+
+                <!-- selected day -->
+                <TextBlock Text="{Binding SelectedDateText}" FontWeight="Bold" FontSize="{DynamicResource FontSizeEmphasis}" Margin="0,8,0,0"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Text="{Binding SelectedEmptyText}" IsVisible="{Binding !HasSelectedEntries}" Opacity="0.8" />
+                <ItemsControl ItemsSource="{Binding SelectedEntries}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HistoryItem">
+                      <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,0,0,1" Padding="0,8">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                            <TextBlock Classes="caption">
+                              <Run Text="{Binding TimeText}" /><Run Text="  ·  " /><Run Text="{Binding Muscles}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding Details}" Margin="0,4,0,0" />
+                          </StackPanel>
+                          <Button Grid.Column="1" Content="Remove" VerticalAlignment="Top"
+                                  AutomationProperties.Name="{Binding Title, StringFormat='Remove {0} from history'}">
+                            <Button.Flyout>
+                              <Flyout>
+                                <StackPanel Spacing="8">
+                                  <TextBlock Text="Remove this workout from your history?" />
+                                  <Button Content="Remove"
+                                          Command="{Binding $parent[UserControl].DataContext.DeleteHistoryCommand}" CommandParameter="{Binding}" />
+                                </StackPanel>
+                              </Flyout>
+                            </Button.Flyout>
+                          </Button>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel IsVisible="{Binding HasHistory}" Spacing="2">
+                  <TextBlock Text="LAST TRAINED" Classes="h1" Margin="0,12,0,2" />
+                  <ItemsControl ItemsSource="{Binding LastTrained}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding}" Margin="0,0,18,4" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+
+        <!-- Status bar: announced by screen readers -->
+        <Border Grid.Row="1" IsVisible="{Binding HasStatus}" Padding="4,2">
+          <TextBlock Text="{Binding Status}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite" />
+        </Border>
+      </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExerciseApp.ViewModels"
+             xmlns:c="using:ExerciseApp.Controls"
+             xmlns:v="using:ExerciseApp.Views"
+             x:Class="ExerciseApp.Views.DesktopLayout">
+  <Grid ColumnDefinitions="440,270,*" ColumnSpacing="16">
+    <v:MusclePanel Grid.Column="0" />
+    <v:SetupPanel Grid.Column="1" />
+    <v:RoutinePanel Grid.Column="2" />
+  </Grid>
+</UserControl>

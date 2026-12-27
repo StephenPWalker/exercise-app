@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExerciseApp.ViewModels"
+             xmlns:c="using:ExerciseApp.Controls"
+             xmlns:v="using:ExerciseApp.Views"
+             x:Class="ExerciseApp.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding IncreaseTextCommand}" />
+    <KeyBinding Gesture="Ctrl+Add" Command="{Binding IncreaseTextCommand}" />
+    <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding DecreaseTextCommand}" />
+    <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding DecreaseTextCommand}" />
+    <KeyBinding Gesture="Ctrl+D0" Command="{Binding ResetTextCommand}" />
+    <KeyBinding Gesture="Ctrl+NumPad0" Command="{Binding ResetTextCommand}" />
+    <KeyBinding Gesture="Ctrl+Enter" Command="{Binding GenerateCommand}" />
+  </UserControl.KeyBindings>
+
+  <DockPanel x:Name="Root" Margin="12">
+  <!-- Top bar: text size and accessibility settings -->
+  <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+    <TextBlock Classes="apptitle" Text="Muscle Focus" FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold" VerticalAlignment="Center" />
+    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+      <TextBlock Classes="caption textsizelabel" Text="Text size" VerticalAlignment="Center" />
+      <Button Content="A−" Command="{Binding DecreaseTextCommand}" IsEnabled="{Binding CanDecreaseText}"
+              AutomationProperties.Name="Decrease text size" ToolTip.Tip="Smaller text (Ctrl+−)" />
+      <Button Content="{Binding TextScalePercent}" Command="{Binding ResetTextCommand}" MinWidth="64"
+              HorizontalContentAlignment="Center"
+              AutomationProperties.Name="Reset text size to 100 percent" ToolTip.Tip="Reset text size (Ctrl+0)" />
+      <Button Content="A+" Command="{Binding IncreaseTextCommand}" IsEnabled="{Binding CanIncreaseText}"
+              AutomationProperties.Name="Increase text size" ToolTip.Tip="Larger text (Ctrl++)" />
+      <Button Content="Display" AutomationProperties.Name="Display and accessibility settings">
+        <Button.Flyout>
+          <Flyout Placement="BottomEdgeAlignedRight">
+            <StackPanel Spacing="10" MinWidth="240">
+              <TextBlock Text="Theme" FontWeight="SemiBold" />
+              <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}"
+                        AutomationProperties.Name="Theme" />
+              <CheckBox Content="High contrast" IsChecked="{Binding HighContrast}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap"
+                         Text="High contrast uses black, white and yellow with heavy outlines. Shortcuts: Ctrl +/− change text size, Ctrl 0 resets, Ctrl Enter builds the routine." />
+            </StackPanel>
+          </Flyout>
+        </Button.Flyout>
+      </Button>
+    </StackPanel>
+  </Grid>
+    <!-- The layout (three columns or phone tabs) is chosen from the available width. -->
+    <ContentControl x:Name="LayoutHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+  </DockPanel>
+</UserControl>

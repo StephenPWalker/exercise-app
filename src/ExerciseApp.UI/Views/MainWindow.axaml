@@ -1,0 +1,9 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:ExerciseApp.Views"
+        x:Class="ExerciseApp.Views.MainWindow"
+        Title="Muscle Focus — Workout Builder"
+        Width="1360" Height="800" MinWidth="420" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <v:MainView />
+</Window>

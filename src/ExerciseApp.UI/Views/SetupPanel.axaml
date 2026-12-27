@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExerciseApp.ViewModels"
+             xmlns:c="using:ExerciseApp.Controls"
+             xmlns:v="using:ExerciseApp.Views"
+             x:Class="ExerciseApp.Views.SetupPanel"
+             x:DataType="vm:MainViewModel">
+    <!-- 2. Options -->
+    <Border Classes="card">
+      <DockPanel>
+        <Button DockPanel.Dock="Bottom" Content="Build my routine" Command="{Binding GenerateCommand}"
+                Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Padding="0,10" Margin="0,12,0,0" FontWeight="SemiBold" />
+        <ScrollViewer>
+          <StackPanel Spacing="14">
+            <TextBlock Classes="h1" Text="2 · YOUR SETUP" Margin="0" />
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Goal" />
+              <ComboBox ItemsSource="{Binding Goals}" SelectedItem="{Binding Goal}" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Experience level" />
+              <ComboBox ItemsSource="{Binding Levels}" SelectedItem="{Binding Level}" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Session length (minutes)" />
+              <ComboBox ItemsSource="{Binding DurationOptions}" SelectedItem="{Binding Minutes}" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Training days" />
+              <ItemsControl ItemsSource="{Binding Weekdays}" AutomationProperties.Name="Training days">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:WeekdayItem">
+                    <ToggleButton Content="{Binding Short}" IsChecked="{Binding IsSelected}" MinWidth="0"
+                                  Padding="7,5" Margin="0,0,4,4" AutomationProperties.Name="{Binding Name}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="caption" Text="{Binding TrainingDaysSummary}" />
+              <TextBlock Classes="caption" Text="With more than one day, your muscles are split across those weekdays." />
+              <TextBlock Classes="caption" FontWeight="SemiBold" Text="{Binding DaysHint}" IsVisible="{Binding HasDaysHint}"
+                         Foreground="{DynamicResource ErrorText}" />
+            </StackPanel>
+
+            <StackPanel Spacing="2">
+              <TextBlock Text="Equipment you have" />
+              <TextBlock Classes="caption" Text="Bodyweight exercises are always included." TextWrapping="Wrap" Margin="0,0,0,4" />
+              <ItemsControl ItemsSource="{Binding Equipment}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:EquipmentItem">
+                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+</UserControl>

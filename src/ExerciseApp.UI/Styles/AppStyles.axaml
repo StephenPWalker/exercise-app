@@ -1,0 +1,64 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Opacity" Value="0.8" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+      <Setter Property="Opacity" Value="0.75" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource CardBackground}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Button.day">
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="Button.day.dim">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="Button.day.planned">
+      <Setter Property="BorderBrush" Value="{DynamicResource DayPlanned}" />
+    </Style>
+    <Style Selector="Button.day.worked">
+      <Setter Property="Background" Value="{DynamicResource DayWorked}" />
+      <Setter Property="Foreground" Value="{DynamicResource DayWorkedText}" />
+    </Style>
+    <Style Selector="Button.day.worked:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource DayWorked}" />
+      <Setter Property="Foreground" Value="{DynamicResource DayWorkedText}" />
+    </Style>
+    <Style Selector="Button.day.today">
+      <Setter Property="BorderBrush" Value="{DynamicResource DayToday}" />
+    </Style>
+    <Style Selector="Button.day.selected">
+      <Setter Property="BorderThickness" Value="4" />
+      <Setter Property="BorderBrush" Value="{DynamicResource DayToday}" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeEmphasis}" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="ToggleButton.chip">
+      <Setter Property="Margin" Value="0,0,6,6" />
+      <Setter Property="Padding" Value="10,4" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+  <!-- Phone layout: drop the app title and label so the text-size buttons fit one row. -->
+  <Style Selector="DockPanel.compact TextBlock.apptitle"><Setter Property="IsVisible" Value="False" /></Style>
+  <Style Selector="DockPanel.compact TextBlock.textsizelabel"><Setter Property="IsVisible" Value="False" /></Style>
+</Styles>

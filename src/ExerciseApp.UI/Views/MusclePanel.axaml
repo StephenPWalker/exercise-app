@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExerciseApp.ViewModels"
+             xmlns:c="using:ExerciseApp.Controls"
+             xmlns:v="using:ExerciseApp.Views"
+             x:Class="ExerciseApp.Views.MusclePanel"
+             x:DataType="vm:MainViewModel">
+    <!-- 1. Body: muscles to train / injuries to protect -->
+    <Border Classes="card">
+      <TabControl Padding="0">
+
+        <TabItem Header="Train">
+          <ScrollViewer>
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" Margin="0,8,12,0">
+              <TextBlock Classes="h1" Text="1 · PICK MUSCLES TO TRAIN" Margin="0" />
+
+              <ItemsControl Grid.Row="1" ItemsSource="{Binding PresetNames}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <Button Content="{Binding}" Margin="0,0,6,6" Padding="10,4"
+                            Command="{Binding $parent[UserControl].DataContext.PresetCommand}"
+                            CommandParameter="{Binding}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <c:BodyPair Grid.Row="2" Mode="Train" />
+
+              <Expander Grid.Row="3" Header="Muscle list (keyboard and screen reader friendly)" IsExpanded="True"
+                        HorizontalAlignment="Stretch">
+                <ItemsControl ItemsSource="{Binding Muscles}" AutomationProperties.Name="Muscle list">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MuscleItem">
+                      <ToggleButton Classes="chip" Content="{Binding Name}" IsChecked="{Binding IsSelected}"
+                                    IsEnabled="{Binding CanTrain}" AutomationProperties.Name="{Binding Name}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Expander>
+
+              <TextBlock Grid.Row="4" Text="{Binding SelectionSummary}" FontWeight="SemiBold"
+                         AutomationProperties.LiveSetting="Polite" />
+              <TextBlock Grid.Row="5" Text="{Binding RecoveryNote}" IsVisible="{Binding HasRecoveryNote}" Classes="caption"
+                         FontWeight="SemiBold" Foreground="{DynamicResource ErrorText}" />
+              <Button Grid.Row="6" Content="Clear selection" Command="{Binding ClearCommand}" HorizontalAlignment="Left" />
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="Injuries">
+          <ScrollViewer>
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" Margin="0,8,12,0">
+              <TextBlock Classes="h1" Text="MARK AREAS TO PROTECT" Margin="0" />
+
+              <StackPanel Grid.Row="1" Spacing="6">
+                <TextBlock Classes="caption"
+                           Text="Marked muscles are never trained, and exercises that use them even as helpers are left out. For example, marking Triceps also removes most pressing exercises, so a heavy injury can leave little to choose from." />
+                <ItemsControl ItemsSource="{Binding InjuryPresetNames}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <Button Content="{Binding}" Margin="0,0,6,6" Padding="10,4"
+                              Command="{Binding $parent[UserControl].DataContext.InjuryPresetCommand}"
+                              CommandParameter="{Binding}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <c:BodyPair Grid.Row="2" Mode="Injury" />
+
+              <Expander Grid.Row="3" Header="Injury list (keyboard and screen reader friendly)" IsExpanded="True"
+                        HorizontalAlignment="Stretch">
+                <ItemsControl ItemsSource="{Binding Muscles}" AutomationProperties.Name="Injury list">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MuscleItem">
+                      <ToggleButton Classes="chip" Content="{Binding Name}" IsChecked="{Binding IsInjured}"
+                                    AutomationProperties.Name="{Binding Name, StringFormat='{}{0} injured'}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Expander>
+
+              <TextBlock Grid.Row="4" Text="{Binding InjurySummary}" FontWeight="SemiBold"
+                         AutomationProperties.LiveSetting="Polite" />
+              <Button Grid.Row="5" Content="Clear injuries" Command="{Binding ClearInjuriesCommand}"
+                      HorizontalAlignment="Left" IsEnabled="{Binding HasInjuries}" />
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </Border>
+</UserControl>

@@ -1,0 +1,89 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="using:ExerciseApp.Services"
+             x:Class="ExerciseApp.App"
+             RequestedThemeVariant="Default">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://ExerciseApp.UI/Styles/AppStyles.axaml" />
+  </Application.Styles>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Defaults; Appearance.Apply() overwrites these with the user's text scale. -->
+      <x:Double x:Key="FontSizeCaption">12</x:Double>
+      <x:Double x:Key="FontSizeBody">14</x:Double>
+      <x:Double x:Key="FontSizeStrong">15</x:Double>
+      <x:Double x:Key="FontSizeEmphasis">16</x:Double>
+      <x:Double x:Key="FontSizeSection">13</x:Double>
+      <x:Double x:Key="FontSizeNumber">18</x:Double>
+      <x:Double x:Key="FontSizeTitle">20</x:Double>
+
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <Color x:Key="CardBackground">#F2F2F2</Color>
+          <Color x:Key="CardBorder">#00000000</Color>
+          <Color x:Key="Divider">#22000000</Color>
+          <Color x:Key="ErrorText">#B42318</Color>
+          <SolidColorBrush x:Key="DiagramIdle" Color="#5B7089" />
+          <SolidColorBrush x:Key="DiagramHover" Color="#8FB0D8" />
+          <SolidColorBrush x:Key="DiagramSelected" Color="#F2A900" />
+          <SolidColorBrush x:Key="DiagramSelectedHover" Color="#FFC53D" />
+          <SolidColorBrush x:Key="DiagramBody" Color="#4D8A8F98" />
+          <SolidColorBrush x:Key="DiagramOutline" Color="#A60F1720" />
+          <SolidColorBrush x:Key="DiagramSelectedOutline" Color="#111827" />
+          <SolidColorBrush x:Key="DiagramInjured" Color="#C0392B" />
+          <SolidColorBrush x:Key="DiagramInjuredHover" Color="#E5604F" />
+          <SolidColorBrush x:Key="DiagramInjuredOutline" Color="#5C0F08" />
+          <Color x:Key="DayWorked">#F2A900</Color>
+          <Color x:Key="DayWorkedText">#111827</Color>
+          <Color x:Key="DayPlanned">#5B7089</Color>
+          <Color x:Key="DayToday">#1F6FEB</Color>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <Color x:Key="CardBackground">#262626</Color>
+          <Color x:Key="CardBorder">#00000000</Color>
+          <Color x:Key="Divider">#33FFFFFF</Color>
+          <Color x:Key="ErrorText">#FF8A8A</Color>
+          <SolidColorBrush x:Key="DiagramIdle" Color="#5B7089" />
+          <SolidColorBrush x:Key="DiagramHover" Color="#8FB0D8" />
+          <SolidColorBrush x:Key="DiagramSelected" Color="#F2A900" />
+          <SolidColorBrush x:Key="DiagramSelectedHover" Color="#FFC53D" />
+          <SolidColorBrush x:Key="DiagramBody" Color="#4D8A8F98" />
+          <SolidColorBrush x:Key="DiagramOutline" Color="#A60F1720" />
+          <SolidColorBrush x:Key="DiagramSelectedOutline" Color="#FFF3D1" />
+          <SolidColorBrush x:Key="DiagramInjured" Color="#D9534F" />
+          <SolidColorBrush x:Key="DiagramInjuredHover" Color="#F0776F" />
+          <SolidColorBrush x:Key="DiagramInjuredOutline" Color="#FFD6D2" />
+          <Color x:Key="DayWorked">#F2A900</Color>
+          <Color x:Key="DayWorkedText">#111827</Color>
+          <Color x:Key="DayPlanned">#8FB0D8</Color>
+          <Color x:Key="DayToday">#58A6FF</Color>
+        </ResourceDictionary>
+
+        <!-- High contrast: black surfaces, white outlines, yellow selection. -->
+        <ResourceDictionary x:Key="{x:Static svc:Appearance.HighContrastVariant}">
+          <Color x:Key="CardBackground">#000000</Color>
+          <Color x:Key="CardBorder">#FFFFFF</Color>
+          <Color x:Key="Divider">#FFFFFF</Color>
+          <Color x:Key="ErrorText">#FFFF00</Color>
+          <SolidColorBrush x:Key="DiagramIdle" Color="#202020" />
+          <SolidColorBrush x:Key="DiagramHover" Color="#00E5FF" />
+          <SolidColorBrush x:Key="DiagramSelected" Color="#FFFF00" />
+          <SolidColorBrush x:Key="DiagramSelectedHover" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="DiagramBody" Color="#40FFFFFF" />
+          <SolidColorBrush x:Key="DiagramOutline" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="DiagramSelectedOutline" Color="#000000" />
+          <SolidColorBrush x:Key="DiagramInjured" Color="#FF3B30" />
+          <SolidColorBrush x:Key="DiagramInjuredHover" Color="#FF8A80" />
+          <SolidColorBrush x:Key="DiagramInjuredOutline" Color="#FFFFFF" />
+          <Color x:Key="DayWorked">#FFFF00</Color>
+          <Color x:Key="DayWorkedText">#000000</Color>
+          <Color x:Key="DayPlanned">#00E5FF</Color>
+          <Color x:Key="DayToday">#FFFFFF</Color>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
